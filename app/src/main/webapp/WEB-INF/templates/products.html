@@ -38,11 +38,11 @@
                 <div class="categories-scroll-container">
                     <section class="category-grid">
                         <article class="category" th:each="category : ${productsByCategory}">
-                            <h2 th:text="#{${'category.title.' + category.key}}">VEGETABLES</h2>
+                            <h2 th:text="#{${'category.' + category.key}}">VEGETABLES</h2>
                             <ul>
                                 <li th:each="product : ${category.value}">
                                     <p class="item-name" th:text="${product.name}">Tomato</p>
-                                    <p class="item-quantity-type" th:text="${product.quantityType}">Kg</p>
+                                    <p class="item-quantity-type" th:text="#{${'generic.quantityType.' + product.quantityType}}">Kg</p>
                                     <div class="ui-popover product-popover">
                                         <button class="ui-popover-trigger"> 
                                             <i class="fa-solid fa-ellipsis-vertical"></i>
@@ -52,7 +52,7 @@
                                                 <input type="hidden" name="_method" value="delete">
                                                 <button class="menu-item delete-button" name="id" th:value="${product.productId}">
                                                     <i class="fa-regular fa-trash-can"></i>
-                                                    <span>Delete</span>
+                                                    <span th:text="#{generic.delete}">Delete</span>
                                                 </button>
                                             </form>
                                         </div>
@@ -86,32 +86,32 @@
                 <dialog id="add-product-dialog" class="ui-form-dialog">
                     <header>
                         <div class="just-for-alignment"></div>
-                        <h2>New Product</h2>
+                        <h2 th:text="#{products.addProductForm.title}">New Product</h2>
                         <button data-close-dialog class="ui-dialog-close-button">&times;</button>
                     </header>
                     <form id="new-product-form">
                         <div class="ui-dialog-error-banner">
-                            <p>Oops, seems that something's wrong on our end</p>
+                            <p th:text="#{generic.errorMessage}">Oops, seems that something's wrong on our end</p>
                         </div>
                         <div class="ui-dialog-body">
                             <div class="ui-dialog-field">
-                                <label for="name">Name</label>
+                                <label for="name" th:text="#{products.addProductForm.name}">Name</label>
                                 <input name="name" class="long-input" type="text" />
                                 <p class="ui-dialog-field-validation-error"></p>
                             </div>
                             <div class="ui-dialog-field">
-                                <label for="category" th:text="#{additem.label.category}">Category</label>
+                                <label for="category" th:text="#{products.addProductForm.category}">Category</label>
                                 <select name="category" class="long-input">
-                                    <option th:each="category : ${allCategories}" th:value="${category}" th:text="${category}">Vegetables</option>
+                                    <option th:each="category : ${allCategories}" th:value="${category}" th:text="#{'category.' + ${category}}">Vegetables</option>
                                     <option th:remove="all">Fruits</option>
                                     <option th:remove="all">Dairy</option>
                                 </select>
                                 <p class="ui-dialog-field-validation-error"></p>
                             </div>
                             <div class="ui-dialog-field">
-                                <label for="quantity">Quantity Type</label>
+                                <label for="quantity" th:text="#{products.addProductForm.quantityTypeLabel}">Quantity Type</label>
                                 <select name="quantityType">
-                                    <option th:each="type : ${allQuantityTypes}" th:value="${type}" th:text="${type}">Kg</option>
+                                    <option th:each="type : ${allQuantityTypes}" th:value="${type}" th:text="#{'generic.quantityType.' + ${type}}">Kg</option>
                                     <option th:remove="all">Unit</option>
                                 </select>
                                 <p class="ui-dialog-field-validation-error"></p>
@@ -120,8 +120,8 @@
                         </div>
                         <div class="ui-dialog-footer">
                             <div class="ui-dialog-footer-controls">
-                                <button type="reset" data-close-dialog class="ui-dialog-action-button ui-dialog-secondary-action-button" name="cancel">Cancel</button>
-                                <button id="dialog-submit-button" type="submit" name="save" class="ui-dialog-action-button ui-dialog-primary-action-button">Submit</button>
+                                <button type="reset" data-close-dialog class="ui-dialog-action-button ui-dialog-secondary-action-button" name="cancel" th:text="#{generic.cancel}">Cancel</button>
+                                <button id="dialog-submit-button" type="submit" name="save" class="ui-dialog-action-button ui-dialog-primary-action-button" th:text="#{generic.save}">Submit</button>
                             </div>
                         </div>
                     </form>

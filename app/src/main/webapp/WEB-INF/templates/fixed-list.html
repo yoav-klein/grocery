@@ -47,7 +47,7 @@
                     <section class="category-grid">
                         <article class="category" th:each="category : ${productsByCategory}">
                             <h2 th:text="#{${'category.' + category.key}}">VEGETABLES</h2>
-                            <ul>
+                            <ul> 
                                 <li th:each="product : ${category.value}">
                                     <p class="item-name"><span th:text="${product.name}">PRODUCT NAME</span></p>
                                     <div class="js-stepper stepper">
@@ -55,7 +55,7 @@
                                         <input readonly class="js-quantity-input quantity-input" type="number" th:id="'product-' + ${product.productId}" value="0">
                                         <button type="button" class="js-increment-button increment-button">+</button>
                                     </div>
-                                    <p class="quantity-type-pill" th:text="${product.quantityType}">Kg</p>
+                                    <p class="quantity-type-pill" th:text="#{${'generic.quantityType.' + product.quantityType}}">Kg</p>
                                 </li>
                             </ul>
                         </article>
