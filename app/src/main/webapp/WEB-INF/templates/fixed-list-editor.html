@@ -19,15 +19,15 @@
                 <div class="step-indicator-wrapper mobile-only">
                     <ul class="step-indicator">
                         <li class="dot current">
-                            <p class="step-label">Name List</p>
+                            <p class="step-label" th:text="#{fixedListEditor.stepper.listName}">Name List</p>
                         </li>
                         <li class="step-indicator-line"></li>
                         <li class="dot">
-                            <p class="step-label">Choose Products</p>
+                            <p class="step-label" th:text="#{fixedListEditor.stepper.chooseProducts}">Choose Products</p>
                         </li>
                         <li class="step-indicator-line"></li>
                         <li class="dot">
-                            <p class="step-label">Review</p>
+                            <p class="step-label" th:text="#{fixedListEditor.stepper.review}">Review</p>
                         </li>
                     </ul>
                 </div>
@@ -124,14 +124,14 @@
                 </div>
                 <div class="step-actions mobile-only">
                     <button id="step-primary-button" class="primary-action-button" th:disabled="${mode} == 'add'">
-                        <span class="current">Continue</span>
-                        <span>Review</span>
-                        <span>Save</span>
+                        <span class="current" th:text="#{fixedListEditor.stepper.chooseProducts}">Select Products</span>
+                        <span th:text="#{fixedListEditor.stepper.review}">Review</span>
+                        <span th:text="#{generic.save}">Save</span>
                     </button>
                     <button id="step-secondary-button" class="secondary-action-button invisible">
                         <span class="current">Back</span>
-                        <span>Back</span>
-                        <span>Back</span>
+                        <span th:text="#{fixedListEditor.stepper.listName}">Back</span>
+                        <span th:text="#{fixedListEditor.stepper.chooseProducts}">Back</span>
                     </button>
                 </div>
                 <dialog id="confirmation-dialog" class="ui-confirmation-dialog">
